@@ -1,0 +1,1153 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Siva Manjunath — Freelance Marketing & Sales Consultant</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;1,9..40,300&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --ink: #1a1410;
+    --ink-mid: #3d3229;
+    --ink-light: #7a6a5a;
+    --ink-faint: #b5a898;
+    --cream: #faf7f2;
+    --cream-mid: #f0ebe2;
+    --cream-dark: #e2d9cc;
+    --gold: #c8922a;
+    --gold-light: #e8b84b;
+    --gold-pale: #f7edda;
+    --rust: #b84c2a;
+    --teal: #2a6b6b;
+    --teal-light: #3d8f8f;
+    --ff-display: 'Cormorant Garamond', Georgia, serif;
+    --ff-body: 'DM Sans', system-ui, sans-serif;
+  }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: var(--ff-body);
+    background: var(--cream);
+    color: var(--ink);
+    font-size: 16px;
+    line-height: 1.6;
+    overflow-x: hidden;
+  }
+
+  /* NAV */
+  nav {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 1.2rem 5vw;
+    background: rgba(250,247,242,0.92);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid var(--cream-dark);
+  }
+  .nav-logo {
+    font-family: var(--ff-display);
+    font-size: 1.3rem;
+    font-weight: 600;
+    color: var(--ink);
+    text-decoration: none;
+    letter-spacing: 0.01em;
+  }
+  .nav-links { display: flex; gap: 2rem; list-style: none; }
+  .nav-links a {
+    font-size: 0.85rem;
+    font-weight: 400;
+    color: var(--ink-light);
+    text-decoration: none;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+    transition: color 0.2s;
+  }
+  .nav-links a:hover { color: var(--gold); }
+
+  /* HERO */
+  #hero {
+    min-height: 100vh;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    align-items: center;
+    padding: 6rem 5vw 4rem;
+    gap: 4rem;
+    position: relative;
+    overflow: hidden;
+  }
+  #hero::before {
+    content: '';
+    position: absolute; top: 0; right: 0; bottom: 0; left: 55%;
+    background: linear-gradient(135deg, var(--cream-mid) 0%, var(--cream-dark) 100%);
+    clip-path: polygon(8% 0, 100% 0, 100% 100%, 0% 100%);
+    z-index: 0;
+  }
+  .hero-text { position: relative; z-index: 1; }
+  .hero-eyebrow {
+    font-size: 0.78rem;
+    font-weight: 500;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 1.2rem;
+    display: flex; align-items: center; gap: 0.75rem;
+  }
+  .hero-eyebrow::before {
+    content: '';
+    display: block; width: 2rem; height: 1px;
+    background: var(--gold);
+  }
+  h1 {
+    font-family: var(--ff-display);
+    font-size: clamp(3rem, 5.5vw, 5.5rem);
+    font-weight: 300;
+    line-height: 1.05;
+    color: var(--ink);
+    margin-bottom: 0.3rem;
+  }
+  h1 em {
+    font-style: italic;
+    color: var(--gold);
+    display: block;
+  }
+  .hero-sub {
+    font-family: var(--ff-display);
+    font-size: clamp(1.1rem, 2vw, 1.5rem);
+    font-weight: 300;
+    font-style: italic;
+    color: var(--ink-light);
+    margin: 1.2rem 0 2rem;
+    line-height: 1.4;
+  }
+  .hero-stats {
+    display: flex; gap: 2.5rem; margin: 2rem 0 2.5rem;
+  }
+  .stat-item { border-left: 2px solid var(--gold); padding-left: 1rem; }
+  .stat-num {
+    font-family: var(--ff-display);
+    font-size: 2.2rem;
+    font-weight: 600;
+    color: var(--ink);
+    line-height: 1;
+  }
+  .stat-label {
+    font-size: 0.78rem;
+    color: var(--ink-light);
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    margin-top: 0.2rem;
+  }
+  .hero-cta {
+    display: flex; gap: 1rem; flex-wrap: wrap;
+  }
+  .btn-primary {
+    display: inline-block;
+    padding: 0.85rem 2rem;
+    background: var(--gold);
+    color: #fff;
+    text-decoration: none;
+    font-size: 0.875rem;
+    font-weight: 500;
+    letter-spacing: 0.04em;
+    transition: background 0.2s, transform 0.15s;
+  }
+  .btn-primary:hover { background: var(--gold-light); transform: translateY(-1px); }
+  .btn-outline {
+    display: inline-block;
+    padding: 0.85rem 2rem;
+    border: 1px solid var(--ink-mid);
+    color: var(--ink-mid);
+    text-decoration: none;
+    font-size: 0.875rem;
+    font-weight: 400;
+    letter-spacing: 0.04em;
+    transition: background 0.2s, color 0.2s;
+  }
+  .btn-outline:hover { background: var(--ink-mid); color: var(--cream); }
+
+  .hero-visual {
+    position: relative; z-index: 1;
+    display: flex; flex-direction: column; gap: 1rem;
+    padding: 2rem 0 2rem 2rem;
+  }
+  .hero-card {
+    background: #fff;
+    border: 1px solid var(--cream-dark);
+    padding: 1.25rem 1.5rem;
+    position: relative;
+  }
+  .hero-card::before {
+    content: '';
+    position: absolute; left: 0; top: 0; bottom: 0;
+    width: 3px; background: var(--gold);
+  }
+  .hero-card h4 {
+    font-size: 0.8rem;
+    font-weight: 500;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    color: var(--ink-light);
+    margin-bottom: 0.5rem;
+  }
+  .hero-card p {
+    font-size: 0.95rem;
+    color: var(--ink-mid);
+  }
+  .hero-card.accent::before { background: var(--teal); }
+  .hero-card.accent2::before { background: var(--rust); }
+
+  /* SECTION COMMONS */
+  section { padding: 6rem 5vw; }
+  .section-tag {
+    font-size: 0.75rem;
+    font-weight: 500;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 0.75rem;
+    display: flex; align-items: center; gap: 0.6rem;
+  }
+  .section-tag::before {
+    content: ''; display: block;
+    width: 1.5rem; height: 1px; background: var(--gold);
+  }
+  h2 {
+    font-family: var(--ff-display);
+    font-size: clamp(2rem, 3.5vw, 3.2rem);
+    font-weight: 300;
+    line-height: 1.1;
+    color: var(--ink);
+  }
+  h2 em { font-style: italic; color: var(--gold); }
+  .section-intro {
+    font-size: 1.05rem;
+    color: var(--ink-light);
+    max-width: 560px;
+    margin-top: 1rem;
+    line-height: 1.7;
+  }
+
+  /* ABOUT */
+  #about {
+    background: var(--cream);
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 5rem;
+    align-items: center;
+  }
+  .about-left { }
+  .about-right { }
+  .quote-block {
+    margin: 2rem 0;
+    padding: 1.5rem 2rem;
+    border-left: 3px solid var(--gold);
+    background: var(--gold-pale);
+  }
+  .quote-block p {
+    font-family: var(--ff-display);
+    font-size: 1.25rem;
+    font-style: italic;
+    font-weight: 300;
+    color: var(--ink-mid);
+    line-height: 1.5;
+  }
+  .about-tags {
+    display: flex; flex-wrap: wrap; gap: 0.5rem; margin-top: 1.5rem;
+  }
+  .tag {
+    font-size: 0.78rem;
+    font-weight: 500;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    padding: 0.35rem 0.9rem;
+    border: 1px solid var(--cream-dark);
+    color: var(--ink-mid);
+    background: #fff;
+  }
+  .expertise-list { list-style: none; margin-top: 1.5rem; }
+  .expertise-list li {
+    display: flex; align-items: flex-start; gap: 1rem;
+    padding: 1rem 0;
+    border-bottom: 1px solid var(--cream-dark);
+    font-size: 0.95rem;
+    color: var(--ink-mid);
+  }
+  .expertise-list li:last-child { border-bottom: none; }
+  .expertise-list li::before {
+    content: '▸';
+    color: var(--gold);
+    font-size: 0.75rem;
+    margin-top: 0.15rem;
+    flex-shrink: 0;
+  }
+  .expertise-list strong {
+    color: var(--ink);
+    font-weight: 500;
+    display: block;
+    margin-bottom: 0.15rem;
+    font-size: 1rem;
+  }
+
+  /* ACHIEVEMENTS */
+  #achievements { background: var(--ink); }
+  #achievements .section-tag { color: var(--gold-light); }
+  #achievements .section-tag::before { background: var(--gold-light); }
+  #achievements h2 { color: var(--cream); }
+  #achievements h2 em { color: var(--gold-light); }
+  .achievements-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1px;
+    margin-top: 3rem;
+    background: #3d3229;
+  }
+  .achievement-card {
+    background: var(--ink);
+    padding: 2.5rem;
+    position: relative;
+    overflow: hidden;
+    transition: background 0.3s;
+  }
+  .achievement-card:hover { background: #28221c; }
+  .achievement-card::after {
+    content: '';
+    position: absolute; bottom: 0; left: 0; right: 0;
+    height: 2px;
+    background: linear-gradient(90deg, var(--gold) 0%, transparent 100%);
+    transform: scaleX(0); transform-origin: left;
+    transition: transform 0.4s;
+  }
+  .achievement-card:hover::after { transform: scaleX(1); }
+  .ach-num {
+    font-family: var(--ff-display);
+    font-size: 3.5rem;
+    font-weight: 600;
+    color: var(--gold);
+    line-height: 1;
+    margin-bottom: 0.5rem;
+  }
+  .ach-label {
+    font-size: 0.9rem;
+    color: var(--cream-dark);
+    line-height: 1.5;
+  }
+
+  /* PROBLEMS I SOLVE */
+  #problems { background: var(--cream-mid); }
+  .problems-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1.5rem;
+    margin-top: 3rem;
+  }
+  .problem-card {
+    background: #fff;
+    border: 1px solid var(--cream-dark);
+    padding: 2rem;
+    transition: border-color 0.2s, transform 0.2s;
+  }
+  .problem-card:hover {
+    border-color: var(--gold);
+    transform: translateY(-3px);
+  }
+  .problem-card h4 {
+    font-family: var(--ff-display);
+    font-size: 1.15rem;
+    font-weight: 600;
+    color: var(--rust);
+    margin-bottom: 0.75rem;
+    line-height: 1.3;
+  }
+  .problem-card h4::before {
+    content: 'Challenge ';
+    font-size: 0.7rem;
+    font-family: var(--ff-body);
+    font-weight: 500;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--ink-faint);
+    display: block;
+    margin-bottom: 0.3rem;
+  }
+  .problem-card p {
+    font-size: 0.92rem;
+    color: var(--ink-light);
+    line-height: 1.65;
+  }
+  .problem-card p::before {
+    content: 'Solution → ';
+    font-size: 0.7rem;
+    font-family: var(--ff-body);
+    font-weight: 500;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--teal);
+    display: block;
+    margin-bottom: 0.35rem;
+    font-style: normal;
+  }
+
+  /* CASE STUDIES */
+  #cases { background: var(--cream); }
+  .cases-list { margin-top: 3rem; display: flex; flex-direction: column; gap: 0; }
+  .case-item {
+    display: grid;
+    grid-template-columns: 80px 1fr 1fr;
+    gap: 0;
+    border-top: 1px solid var(--cream-dark);
+    padding: 2.5rem 0;
+    transition: background 0.2s;
+    position: relative;
+  }
+  .case-item::after {
+    content: '';
+    position: absolute; bottom: 0; left: 0;
+    height: 1px; width: 0;
+    background: var(--gold);
+    transition: width 0.4s;
+  }
+  .case-item:hover::after { width: 100%; }
+  .case-num {
+    font-family: var(--ff-display);
+    font-size: 1.1rem;
+    font-weight: 300;
+    color: var(--ink-faint);
+    padding-right: 1rem;
+    line-height: 1;
+    padding-top: 0.2rem;
+  }
+  .case-title-col { padding-right: 2rem; }
+  .case-client {
+    font-size: 0.72rem;
+    font-weight: 500;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 0.4rem;
+  }
+  .case-title {
+    font-family: var(--ff-display);
+    font-size: 1.4rem;
+    font-weight: 600;
+    color: var(--ink);
+    line-height: 1.2;
+  }
+  .case-results { padding-left: 2rem; border-left: 1px solid var(--cream-dark); }
+  .case-results-label {
+    font-size: 0.72rem;
+    font-weight: 500;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--teal);
+    margin-bottom: 0.75rem;
+  }
+  .result-item {
+    font-size: 0.9rem;
+    color: var(--ink-mid);
+    margin-bottom: 0.4rem;
+    padding-left: 1rem;
+    position: relative;
+    line-height: 1.5;
+  }
+  .result-item::before {
+    content: '→';
+    position: absolute; left: 0;
+    color: var(--gold);
+    font-size: 0.8rem;
+  }
+
+  /* CONSULTING MODELS */
+  #consulting { background: var(--gold-pale); }
+  .consulting-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1.5rem;
+    margin-top: 3rem;
+  }
+  .model-card {
+    background: #fff;
+    padding: 2.5rem;
+    border: 1px solid rgba(200,146,42,0.2);
+    position: relative;
+    overflow: hidden;
+  }
+  .model-card::before {
+    content: '';
+    position: absolute; top: 0; left: 0; right: 0;
+    height: 3px; background: var(--gold);
+  }
+  .model-num {
+    font-family: var(--ff-display);
+    font-size: 3rem;
+    font-weight: 600;
+    color: var(--cream-dark);
+    line-height: 1;
+    margin-bottom: 1rem;
+  }
+  .model-title {
+    font-family: var(--ff-display);
+    font-size: 1.3rem;
+    font-weight: 600;
+    color: var(--ink);
+    margin-bottom: 1rem;
+  }
+  .model-items { list-style: none; }
+  .model-items li {
+    font-size: 0.88rem;
+    color: var(--ink-light);
+    padding: 0.4rem 0;
+    border-bottom: 1px solid var(--cream-dark);
+    padding-left: 1.2rem;
+    position: relative;
+    line-height: 1.5;
+  }
+  .model-items li:last-child { border-bottom: none; }
+  .model-items li::before { content: '·'; position: absolute; left: 0; color: var(--gold); font-size: 1.2rem; line-height: 1.2; }
+
+  /* MARQUEE BRANDS */
+  #brands { background: var(--ink); padding: 3rem 5vw; }
+  .brands-inner {
+    display: flex; align-items: center; gap: 1rem;
+    border-top: 1px solid #3d3229;
+    border-bottom: 1px solid #3d3229;
+    padding: 1.5rem 0;
+    flex-wrap: wrap;
+  }
+  .brands-label {
+    font-size: 0.72rem;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--ink-faint);
+    white-space: nowrap;
+    margin-right: 0.5rem;
+  }
+  .brand-item {
+    font-size: 0.8rem;
+    font-weight: 500;
+    letter-spacing: 0.08em;
+    color: var(--cream-dark);
+    padding: 0.3rem 0.8rem;
+    border: 1px solid #3d3229;
+    white-space: nowrap;
+  }
+
+  /* NETWORKS */
+  #networks { background: var(--cream-mid); }
+  .networks-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 1.5rem;
+    margin-top: 3rem;
+  }
+  .network-group {
+    background: #fff;
+    padding: 1.75rem;
+    border: 1px solid var(--cream-dark);
+  }
+  .network-group h4 {
+    font-size: 0.75rem;
+    font-weight: 500;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 1rem;
+    padding-bottom: 0.75rem;
+    border-bottom: 1px solid var(--cream-dark);
+  }
+  .network-items {
+    display: flex; flex-wrap: wrap; gap: 0.4rem;
+  }
+  .network-item {
+    font-size: 0.83rem;
+    color: var(--ink-mid);
+    padding: 0.25rem 0.7rem;
+    background: var(--cream);
+    border: 1px solid var(--cream-dark);
+  }
+
+  /* CONTACT */
+  #contact {
+    background: var(--ink);
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 5rem;
+    align-items: start;
+  }
+  .contact-left { }
+  #contact h2 { color: var(--cream); }
+  #contact h2 em { color: var(--gold-light); }
+  #contact .section-tag { color: var(--gold-light); }
+  #contact .section-tag::before { background: var(--gold-light); }
+  #contact .section-intro { color: var(--ink-faint); }
+  .contact-expect {
+    margin-top: 2.5rem;
+  }
+  .contact-expect h4 {
+    font-size: 0.75rem;
+    font-weight: 500;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 1rem;
+  }
+  .expect-item {
+    display: flex; gap: 1rem; align-items: flex-start;
+    padding: 0.75rem 0;
+    border-bottom: 1px solid #2a2218;
+    font-size: 0.9rem;
+    color: var(--cream-dark);
+  }
+  .expect-item::before {
+    content: counter(expect);
+    counter-increment: expect;
+    font-family: var(--ff-display);
+    font-size: 1rem;
+    font-style: italic;
+    color: var(--gold);
+    min-width: 1.2rem;
+    font-weight: 300;
+  }
+  .contact-expect { counter-reset: expect; }
+  .contact-right {
+    padding-top: 0;
+    display: flex; flex-direction: column; gap: 1.5rem;
+  }
+  .contact-detail {
+    display: flex; gap: 1rem; align-items: flex-start;
+  }
+  .contact-icon {
+    width: 40px; height: 40px;
+    background: #28221c;
+    display: flex; align-items: center; justify-content: center;
+    flex-shrink: 0;
+    font-size: 1rem;
+    color: var(--gold);
+  }
+  .contact-info { }
+  .contact-info span {
+    display: block; font-size: 0.72rem; letter-spacing: 0.1em; text-transform: uppercase;
+    color: var(--ink-faint); margin-bottom: 0.2rem;
+  }
+  .contact-info a, .contact-info p {
+    font-size: 1rem; color: var(--cream);
+    text-decoration: none;
+    transition: color 0.2s;
+  }
+  .contact-info a:hover { color: var(--gold-light); }
+  .availability-badge {
+    display: inline-flex; align-items: center; gap: 0.5rem;
+    padding: 0.5rem 1rem;
+    border: 1px solid #3d3229;
+    margin-top: 1rem;
+  }
+  .availability-badge::before {
+    content: '';
+    width: 6px; height: 6px;
+    background: #4caf50;
+    border-radius: 50%;
+    animation: pulse-dot 2s infinite;
+  }
+  @keyframes pulse-dot {
+    0%, 100% { opacity: 1; }
+    50% { opacity: 0.4; }
+  }
+  .availability-badge span {
+    font-size: 0.82rem; color: var(--cream-dark); letter-spacing: 0.04em;
+  }
+
+  /* FOOTER */
+  footer {
+    background: #120f0b;
+    padding: 2rem 5vw;
+    display: flex; align-items: center; justify-content: space-between;
+    border-top: 1px solid #1e1810;
+  }
+  footer p { font-size: 0.78rem; color: var(--ink-faint); }
+
+  /* ANIMATIONS */
+  .fade-in {
+    opacity: 0; transform: translateY(24px);
+    transition: opacity 0.7s, transform 0.7s;
+  }
+  .fade-in.visible { opacity: 1; transform: translateY(0); }
+
+  /* RESPONSIVE */
+  @media (max-width: 900px) {
+    #hero { grid-template-columns: 1fr; }
+    #hero::before { display: none; }
+    #about { grid-template-columns: 1fr; gap: 2rem; }
+    .achievements-grid { grid-template-columns: 1fr 1fr; }
+    .problems-grid { grid-template-columns: 1fr; }
+    .case-item { grid-template-columns: 40px 1fr; }
+    .case-results { grid-column: 1 / -1; padding-left: 40px; border-left: none; border-top: 1px solid var(--cream-dark); padding-top: 1rem; margin-top: 0.5rem; }
+    .consulting-grid { grid-template-columns: 1fr; }
+    .networks-grid { grid-template-columns: 1fr; }
+    #contact { grid-template-columns: 1fr; }
+    .nav-links { display: none; }
+  }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <a href="#hero" class="nav-logo">Siva Manjunath</a>
+  <ul class="nav-links">
+    <li><a href="#about">About</a></li>
+    <li><a href="#cases">Case Studies</a></li>
+    <li><a href="#consulting">Services</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<section id="hero">
+  <div class="hero-text fade-in">
+    <p class="hero-eyebrow">Freelance Consultant · South India</p>
+    <h1>Siva<br><em>Manjunath</em></h1>
+    <p class="hero-sub">Marketing & Sales Consultant for Building Materials, Premium Lifestyle & Project-Focused Brands</p>
+    <div class="hero-stats">
+      <div class="stat-item">
+        <div class="stat-num">26+</div>
+        <div class="stat-label">Years Experience</div>
+      </div>
+      <div class="stat-item">
+        <div class="stat-num">50+</div>
+        <div class="stat-label">Marquee Projects</div>
+      </div>
+      <div class="stat-item">
+        <div class="stat-num">₹15Cr+</div>
+        <div class="stat-label">Annual Market</div>
+      </div>
+    </div>
+    <div class="hero-cta">
+      <a href="#contact" class="btn-primary">Let's Talk Growth</a>
+      <a href="#cases" class="btn-outline">View Case Studies</a>
+    </div>
+  </div>
+
+  <div class="hero-visual fade-in" style="transition-delay:0.2s;">
+    <div class="hero-card">
+      <h4>Specialisation</h4>
+      <p>Specification Selling · Channel Expansion · Key Account Management · GTM Strategy</p>
+    </div>
+    <div class="hero-card accent">
+      <h4>Region</h4>
+      <p>Karnataka · Andhra Pradesh · Telangana — and across South India</p>
+    </div>
+    <div class="hero-card accent2">
+      <h4>Notable Projects</h4>
+      <p>Embassy · RMZ · Brigade · Google · Qualcomm · Warner Bros · Walmart · ITC Hotels</p>
+    </div>
+  </div>
+</section>
+
+<!-- BRANDS MARQUEE -->
+<div id="brands">
+  <div class="brands-inner">
+    <span class="brands-label">Served</span>
+    <span class="brand-item">Cera Sanitaryware</span>
+    <span class="brand-item">Essilor India</span>
+    <span class="brand-item">Century Plyboards</span>
+    <span class="brand-item">Chandra Lamps</span>
+    <span class="brand-item">Greentech</span>
+    <span class="brand-item">Boots Piramal</span>
+    <span class="brand-item">CBRE</span>
+    <span class="brand-item">Gleeds</span>
+    <span class="brand-item">RSP Architects</span>
+    <span class="brand-item">Design Tree</span>
+    <span class="brand-item">Zyeta</span>
+  </div>
+</div>
+
+<!-- ABOUT -->
+<section id="about" class="fade-in">
+  <div class="about-left">
+    <p class="section-tag">About</p>
+    <h2>Results-driven<br><em>growth partner</em></h2>
+    <div class="quote-block">
+      <p>"I don't just consult — I build real pipelines, real networks, and real revenue across South India."</p>
+    </div>
+    <p style="color: var(--ink-light); font-size: 0.95rem; line-height: 1.75;">
+      With over 26 years of deep expertise in building material brands, premium lifestyle companies, and project-focused businesses, Siva brings a proven track record in specification selling, channel expansion, key account management, and go-to-market strategy.
+    </p>
+    <p style="color: var(--ink-light); font-size: 0.95rem; line-height: 1.75; margin-top: 1rem;">
+      Progressed from Area Sales Officer to Pan-India leadership roles across Healthcare, Eyewear, Sanitaryware, Interiors, and Lighting — managing teams of 5–25, driving category growth, and building sustainable business models across diverse industries.
+    </p>
+    <div class="about-tags">
+      <span class="tag">Building Materials</span>
+      <span class="tag">Sanitaryware</span>
+      <span class="tag">Lighting</span>
+      <span class="tag">Plyboards</span>
+      <span class="tag">Hospitality</span>
+      <span class="tag">Corporate Projects</span>
+    </div>
+  </div>
+
+  <div class="about-right">
+    <p class="section-tag">Core Expertise</p>
+    <ul class="expertise-list">
+      <li>
+        <div>
+          <strong>Specification Selling & Architect Engagement</strong>
+          Getting products specified in large-scale residential, commercial, corporate, and hospitality projects
+        </div>
+      </li>
+      <li>
+        <div>
+          <strong>Channel Expansion & Premiumization</strong>
+          Doubling distributor/dealer networks and upgrading retail partners to premium segments
+        </div>
+      </li>
+      <li>
+        <div>
+          <strong>Key Account Management</strong>
+          Penetrating national retail chains, OEMs, and institutional buyers with structured account strategies
+        </div>
+      </li>
+      <li>
+        <div>
+          <strong>Go-To-Market Strategy</strong>
+          Launching new brands and categories across Karnataka, AP, and Telangana with localized activations
+        </div>
+      </li>
+      <li>
+        <div>
+          <strong>Sales Team Development</strong>
+          Training and mentoring teams on premium category selling, project tracking, and conversion techniques
+        </div>
+      </li>
+    </ul>
+  </div>
+</section>
+
+<!-- ACHIEVEMENTS -->
+<section id="achievements">
+  <p class="section-tag">By the Numbers</p>
+  <h2>Proven <em>Impact</em></h2>
+  <div class="achievements-grid fade-in">
+    <div class="achievement-card">
+      <div class="ach-num">₹15Cr+</div>
+      <div class="ach-label">Annual market potential managed across Karnataka, AP, and Telangana</div>
+    </div>
+    <div class="achievement-card">
+      <div class="ach-num">5,000</div>
+      <div class="ach-label">Bathrooms specified in a single quarter with leading property groups</div>
+    </div>
+    <div class="achievement-card">
+      <div class="ach-num">100%+</div>
+      <div class="ach-label">Distribution growth achieved within 30 days during brand launches</div>
+    </div>
+    <div class="achievement-card">
+      <div class="ach-num">8+</div>
+      <div class="ach-label">Years with Cera Sanitaryware driving category growth and premium pull brands</div>
+    </div>
+    <div class="achievement-card">
+      <div class="ach-num">50+</div>
+      <div class="ach-label">Marquee projects: Embassy, RMZ, Brigade, Qualcomm, Google, Warner Bros, Walmart</div>
+    </div>
+    <div class="achievement-card">
+      <div class="ach-num">200+</div>
+      <div class="ach-label">Dealer network established across 15 states within 6 months for new brand launch</div>
+    </div>
+  </div>
+</section>
+
+<!-- PROBLEMS I SOLVE -->
+<section id="problems" class="fade-in">
+  <p class="section-tag">What I Solve</p>
+  <h2>Your Challenge.<br><em>My Solution.</em></h2>
+  <div class="problems-grid">
+    <div class="problem-card">
+      <h4>No presence with architects, PMCs, and builders</h4>
+      <p>Built architect/builder networks from scratch; secured specifications in marquee projects (Embassy, RMZ, Brigade, ITC Hotels, airports)</p>
+    </div>
+    <div class="problem-card">
+      <h4>Channel sales stagnant; premium segment not growing</h4>
+      <p>Doubled retail distribution within one month without cannibalising existing business; upgraded 50+ retailers to premium showrooms</p>
+    </div>
+    <div class="problem-card">
+      <h4>New brand launch with zero market penetration</h4>
+      <p>Launched multiple brands across diverse markets using innovative GTM strategies, localized promotions, and on-ground activations</p>
+    </div>
+    <div class="problem-card">
+      <h4>Sales team lacks project closing skills</h4>
+      <p>Designed and delivered corporate awareness programs, customer education workshops, and training-led retention initiatives</p>
+    </div>
+    <div class="problem-card">
+      <h4>Low secondary sales despite strong primary offtake</h4>
+      <p>Managed end-to-end primary/secondary sales, collections, and partner management; improved secondary conversion by 40%</p>
+    </div>
+    <div class="problem-card">
+      <h4>No structured senior sales strategy without full-time hire</h4>
+      <p>Fractional Head of Sales & Marketing model: strategic oversight at consulting cost, with measurable outcomes and quarterly reviews</p>
+    </div>
+  </div>
+</section>
+
+<!-- CASE STUDIES -->
+<section id="cases" class="fade-in">
+  <p class="section-tag">Case Studies</p>
+  <h2>Work that <em>speaks</em></h2>
+  <div class="cases-list">
+
+    <div class="case-item">
+      <div class="case-num">01</div>
+      <div class="case-title-col">
+        <div class="case-client">Cera Sanitaryware Ltd</div>
+        <div class="case-title">Architect Network & Project Specification Engine</div>
+        <p style="margin-top:0.75rem;font-size:0.88rem;color:var(--ink-light);line-height:1.6;">Built structured architect and builder engagement programs with co-branding initiatives. Established relationships with CBRE, Gleeds, RSP, Zyeta, Design Tree. Conducted product specification workshops and design studio collaborations.</p>
+      </div>
+      <div class="case-results">
+        <div class="case-results-label">Results</div>
+        <div class="result-item">5,000-bathroom specifications in one quarter from Brigade, Embassy, and RMZ groups</div>
+        <div class="result-item">Products specified across Qualcomm, Google, Warner Bros, Walmart, ITC Hotels</div>
+        <div class="result-item">Project business contribution increased from 15% to 45% of total revenue</div>
+      </div>
+    </div>
+
+    <div class="case-item">
+      <div class="case-num">02</div>
+      <div class="case-title-col">
+        <div class="case-client">Essilor India Ltd</div>
+        <div class="case-title">Channel Expansion & Premiumization Strategy</div>
+        <p style="margin-top:0.75rem;font-size:0.88rem;color:var(--ink-light);line-height:1.6;">Designed localized GTM strategy with innovative promotions. Mapped untapped retail opportunities in Tier 2/3 towns. Implemented retailer upgrade program with training and visual merchandising support.</p>
+      </div>
+      <div class="case-results">
+        <div class="case-results-label">Results</div>
+        <div class="result-item">Doubled retail distribution network within one month</div>
+        <div class="result-item">Zero cannibalization of existing partner sales</div>
+        <div class="result-item">Market coverage increased by 120% across Karnataka and AP</div>
+      </div>
+    </div>
+
+    <div class="case-item">
+      <div class="case-num">03</div>
+      <div class="case-title-col">
+        <div class="case-client">Chandra Lamps</div>
+        <div class="case-title">New Brand Launch with Zero Market Presence</div>
+        <p style="margin-top:0.75rem;font-size:0.88rem;color:var(--ink-light);line-height:1.6;">Developed comprehensive GTM strategy covering channel mapping, distributor selection, and launch activations. Created architect/builder engagement plan. Built key account strategy targeting corporates, hospitality chains, and retail developments.</p>
+      </div>
+      <div class="case-results">
+        <div class="case-results-label">Results</div>
+        <div class="result-item">200+ dealer network across 15 states within 6 months</div>
+        <div class="result-item">₹6+ Crore revenue in first half-year</div>
+        <div class="result-item">₹17.5+ Crore sustainable pipeline built for Year 2</div>
+      </div>
+    </div>
+
+    <div class="case-item">
+      <div class="case-num">04</div>
+      <div class="case-title-col">
+        <div class="case-client">Cera · Century Plyboards</div>
+        <div class="case-title">Corporate Awareness & Category Education Program</div>
+        <p style="margin-top:0.75rem;font-size:0.88rem;color:var(--ink-light);line-height:1.6;">Designed corporate awareness programs for schools, large residential communities, and corporate campuses. Conducted customer education workshops on quality differentiation and total cost of ownership.</p>
+      </div>
+      <div class="case-results">
+        <div class="case-results-label">Results</div>
+        <div class="result-item">Premium product pull-through increased by 60%</div>
+        <div class="result-item">Price-based objections reduced by 40% through education-led selling</div>
+        <div class="result-item">500+ qualified leads per quarter from awareness programs</div>
+      </div>
+    </div>
+
+    <div class="case-item">
+      <div class="case-num">05</div>
+      <div class="case-title-col">
+        <div class="case-client">Multiple Organisations</div>
+        <div class="case-title">Sales Team Leadership & Capability Building</div>
+        <p style="margin-top:0.75rem;font-size:0.88rem;color:var(--ink-light);line-height:1.6;">Led and mentored sales teams of 5–25 members. Conducted regular field coaching, joint customer visits, and deal closure support. Designed structured training programs on specification selling and relationship management.</p>
+      </div>
+      <div class="case-results">
+        <div class="case-results-label">Results</div>
+        <div class="result-item">Team productivity improved by 45% within 6 months</div>
+        <div class="result-item">Average deal size increased by 35% through premium upselling</div>
+        <div class="result-item">Sales cycle reduced from 90 to 60 days for project business</div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- CONSULTING -->
+<section id="consulting" class="fade-in">
+  <p class="section-tag">Services</p>
+  <h2>Consulting <em>Models</em></h2>
+  <p class="section-intro">Flexible engagement structures designed to deliver measurable outcomes — at the right scope and cost for your business.</p>
+  <div class="consulting-grid">
+    <div class="model-card">
+      <div class="model-num">01</div>
+      <div class="model-title">Project-Based</div>
+      <ul class="model-items">
+        <li>90-day Go-To-Market launch plan for new brands/territories</li>
+        <li>Channel health audit and growth roadmap</li>
+        <li>Specification engine setup for architects and builders</li>
+        <li>One-time sales process optimisation and team training</li>
+      </ul>
+    </div>
+    <div class="model-card">
+      <div class="model-num">02</div>
+      <div class="model-title">Retainer</div>
+      <ul class="model-items">
+        <li>Monthly retainer as fractional Head of Sales & Marketing</li>
+        <li>Ongoing channel expansion and key account management</li>
+        <li>Quarterly business reviews and strategy adjustments</li>
+        <li>Regular sales team coaching and capability building</li>
+      </ul>
+    </div>
+    <div class="model-card">
+      <div class="model-num">03</div>
+      <div class="model-title">Training & Workshops</div>
+      <ul class="model-items">
+        <li>2–3 day sales excellence workshops for teams</li>
+        <li>Field coaching and joint customer visits</li>
+        <li>Customised training on premium category selling</li>
+        <li>Project closing techniques and objection handling</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- NETWORKS -->
+<section id="networks" class="fade-in">
+  <p class="section-tag">Network</p>
+  <h2>Deep <em>Relationships</em><br>Across the Industry</h2>
+  <div class="networks-grid">
+    <div class="network-group">
+      <h4>Stakeholders</h4>
+      <div class="network-items">
+        <span class="network-item">Architects</span>
+        <span class="network-item">Builders</span>
+        <span class="network-item">PMCs</span>
+        <span class="network-item">Interior Designers</span>
+        <span class="network-item">Contractors</span>
+      </div>
+    </div>
+    <div class="network-group">
+      <h4>Trade Partners</h4>
+      <div class="network-items">
+        <span class="network-item">OEMs</span>
+        <span class="network-item">National Retail Chains</span>
+        <span class="network-item">Distributors</span>
+        <span class="network-item">Dealers</span>
+      </div>
+    </div>
+    <div class="network-group">
+      <h4>Corporate</h4>
+      <div class="network-items">
+        <span class="network-item">Facility Managers</span>
+        <span class="network-item">Hospitality Chains</span>
+        <span class="network-item">Real Estate Developers</span>
+      </div>
+    </div>
+    <div class="network-group">
+      <h4>Leading Firms</h4>
+      <div class="network-items">
+        <span class="network-item">CBRE</span>
+        <span class="network-item">Gleeds</span>
+        <span class="network-item">RSP</span>
+        <span class="network-item">Zyeta</span>
+        <span class="network-item">Design Tree</span>
+        <span class="network-item">ITC Hotels</span>
+        <span class="network-item">Embassy</span>
+        <span class="network-item">RMZ</span>
+        <span class="network-item">Brigade</span>
+        <span class="network-item">Nalapad</span>
+        <span class="network-item">Kirloskar</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact" class="fade-in">
+  <div class="contact-left">
+    <p class="section-tag">Get in Touch</p>
+    <h2>Let's talk about<br><em>your growth</em></h2>
+    <p class="section-intro">In our first conversation, you can expect a focused discussion around your challenges and a clear path forward.</p>
+    <div class="contact-expect">
+      <h4>What to expect</h4>
+      <div class="expect-item">Understanding your current sales & marketing challenges</div>
+      <div class="expect-item">Identifying quick wins and 90-day priorities</div>
+      <div class="expect-item">Discussing the consulting model best suited to your needs</div>
+      <div class="expect-item">Defining measurable outcomes and success metrics</div>
+    </div>
+  </div>
+
+  <div class="contact-right">
+    <div class="contact-detail">
+      <div class="contact-icon">📞</div>
+      <div class="contact-info">
+        <span>Phone</span>
+        <a href="tel:+919739163345">+91 97391 63345</a>
+      </div>
+    </div>
+    <div class="contact-detail">
+      <div class="contact-icon">✉</div>
+      <div class="contact-info">
+        <span>Email</span>
+        <a href="mailto:siva.manjunath@gmail.com">siva.manjunath@gmail.com</a>
+      </div>
+    </div>
+    <div class="contact-detail">
+      <div class="contact-icon">📍</div>
+      <div class="contact-info">
+        <span>Base Location</span>
+        <p>Bangalore, Karnataka</p>
+      </div>
+    </div>
+    <div class="contact-detail">
+      <div class="contact-icon">✈</div>
+      <div class="contact-info">
+        <span>Coverage</span>
+        <p>Available across South India · Open to travel</p>
+      </div>
+    </div>
+    <div class="availability-badge">
+      <span>Available for new engagements — Flexible models</span>
+    </div>
+    <div style="margin-top:2rem;">
+      <a href="mailto:siva.manjunath@gmail.com" class="btn-primary" style="display:inline-block;">Send an Email →</a>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <p>© 2025 Siva Manjunath · Freelance Marketing & Sales Consultant · Bangalore, Karnataka</p>
+  <p>Building Materials · South India · 26+ Years</p>
+</footer>
+
+<script>
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(e => {
+      if (e.isIntersecting) {
+        e.target.classList.add('visible');
+        observer.unobserve(e.target);
+      }
+    });
+  }, { threshold: 0.12 });
+
+  document.querySelectorAll('.fade-in').forEach(el => observer.observe(el));
+
+  document.querySelectorAll('a[href^="#"]').forEach(link => {
+    link.addEventListener('click', e => {
+      const target = document.querySelector(link.getAttribute('href'));
+      if (target) {
+        e.preventDefault();
+        target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      }
+    });
+  });
+
+  window.addEventListener('scroll', () => {
+    const nav = document.querySelector('nav');
+    nav.style.boxShadow = window.scrollY > 30 ? '0 2px 20px rgba(0,0,0,0.08)' : 'none';
+  });
+</script>
+</body>
+</html>
